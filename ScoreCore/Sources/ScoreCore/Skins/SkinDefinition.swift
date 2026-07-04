@@ -42,6 +42,22 @@ public struct SkinPalette: Codable, Equatable, Sendable {
     public let accentB: String
     public let serveIndicator: String
     public let cardStroke: String
+
+    public init(
+        primaryText: String,
+        secondaryText: String,
+        accentA: String,
+        accentB: String,
+        serveIndicator: String,
+        cardStroke: String
+    ) {
+        self.primaryText = primaryText
+        self.secondaryText = secondaryText
+        self.accentA = accentA
+        self.accentB = accentB
+        self.serveIndicator = serveIndicator
+        self.cardStroke = cardStroke
+    }
 }
 
 public struct SkinBackground: Codable, Equatable, Sendable {
@@ -50,6 +66,11 @@ public struct SkinBackground: Codable, Equatable, Sendable {
     /// Optional overlay pattern identifier interpreted by the renderer
     /// ("scanlines", "grid", "none").
     public let pattern: String?
+
+    public init(gradientColors: [String], pattern: String?) {
+        self.gradientColors = gradientColors
+        self.pattern = pattern
+    }
 }
 
 public struct SkinTypography: Codable, Equatable, Sendable {
@@ -57,6 +78,11 @@ public struct SkinTypography: Codable, Equatable, Sendable {
     public let fontDesign: String
     /// Weight for the giant score digits: "black", "heavy", "bold", "semibold".
     public let scoreWeight: String
+
+    public init(fontDesign: String, scoreWeight: String) {
+        self.fontDesign = fontDesign
+        self.scoreWeight = scoreWeight
+    }
 }
 
 public struct SkinScoreCardStyle: Codable, Equatable, Sendable {
@@ -65,6 +91,13 @@ public struct SkinScoreCardStyle: Codable, Equatable, Sendable {
     public let strokeWidth: Double
     /// Glow radius behind digits (Retro LED look). 0 disables.
     public let glowRadius: Double
+
+    public init(cornerRadius: Double, fillOpacity: Double, strokeWidth: Double, glowRadius: Double) {
+        self.cornerRadius = cornerRadius
+        self.fillOpacity = fillOpacity
+        self.strokeWidth = strokeWidth
+        self.glowRadius = glowRadius
+    }
 }
 
 public struct SkinAnimation: Codable, Equatable, Sendable {
@@ -73,4 +106,10 @@ public struct SkinAnimation: Codable, Equatable, Sendable {
     public let springDamping: Double
     /// Peak scale applied to a digit when it changes.
     public let scoreScalePunch: Double
+
+    public init(springResponse: Double, springDamping: Double, scoreScalePunch: Double) {
+        self.springResponse = springResponse
+        self.springDamping = springDamping
+        self.scoreScalePunch = scoreScalePunch
+    }
 }
