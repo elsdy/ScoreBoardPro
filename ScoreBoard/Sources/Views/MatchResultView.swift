@@ -28,7 +28,10 @@ struct MatchResultView: View {
     }
 
     private func summary(match: Match, state: MatchState, winner: TeamSide) -> some View {
-        VStack(spacing: 24) {
+        // Render the shareable image once per body evaluation, not once per
+        // ShareLink argument.
+        let shareImage = renderShareImage(match: match, state: state, winner: winner)
+        return VStack(spacing: 24) {
             Spacer()
 
             Text("🏆")
@@ -46,8 +49,8 @@ struct MatchResultView: View {
 
             HStack(spacing: 14) {
                 ShareLink(
-                    item: renderShareImage(match: match, state: state, winner: winner),
-                    preview: SharePreview("Match result", image: renderShareImage(match: match, state: state, winner: winner))
+                    item: shareImage,
+                    preview: SharePreview("Match result", image: shareImage)
                 ) {
                     Label("Share", systemImage: "square.and.arrow.up")
                         .frame(maxWidth: .infinity)
@@ -68,6 +71,8 @@ struct MatchResultView: View {
             .padding(.bottom, 24)
         }
         .padding()
+        .frame(maxWidth: LayoutMetrics.readableMaxWidth)
+        .frame(maxWidth: .infinity)
     }
 
     private func resultTable(match: Match, state: MatchState, winner: TeamSide) -> some View {

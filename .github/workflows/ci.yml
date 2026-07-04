@@ -32,10 +32,17 @@ jobs:
           -scheme ScoreBoard
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
-      - name: Run tests
+      - name: Run tests (iPhone)
         run: >
           xcodebuild test
           -project ScoreBoardPro.xcodeproj
           -scheme ScoreBoard
           -destination 'platform=iOS Simulator,name=iPhone 16'
+          CODE_SIGNING_ALLOWED=NO
+      - name: Run tests (iPad)
+        run: >
+          xcodebuild test
+          -project ScoreBoardPro.xcodeproj
+          -scheme ScoreBoard
+          -destination 'platform=iOS Simulator,name=iPad (10th generation)'
           CODE_SIGNING_ALLOWED=NO

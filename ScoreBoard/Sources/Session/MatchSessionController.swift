@@ -118,7 +118,7 @@ final class MatchSessionController: ObservableObject {
     func claimSlot(_ side: TeamSide) {
         switch role {
         case .host:
-            hostModel?.claimSlot(deviceID: deviceID, side: side)
+            guard hostModel?.claimSlot(deviceID: deviceID, side: side) == true else { break }
             claimedSide = side
             pushSlots()
         case .participant:

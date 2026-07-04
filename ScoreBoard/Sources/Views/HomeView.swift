@@ -4,6 +4,7 @@ import ScoreCore
 struct HomeView: View {
     @EnvironmentObject private var appModel: AppModel
     @EnvironmentObject private var session: MatchSessionController
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var setupPreset: SportPreset?
     @State private var showJoin = false
@@ -11,7 +12,12 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showMatch = false
 
-    private static let gridColumns = [GridItem(.adaptive(minimum: 110), spacing: 12)]
+    private var gridColumns: [GridItem] {
+        [GridItem(
+            .adaptive(minimum: LayoutMetrics.sportTileMinWidth(for: horizontalSizeClass)),
+            spacing: 12
+        )]
+    }
 
     var body: some View {
         NavigationStack {
@@ -22,6 +28,9 @@ struct HomeView: View {
                     recentMatches
                 }
                 .padding()
+                // Keep the column readable on iPad instead of edge-to-edge.
+                .frame(maxWidth: LayoutMetrics.homeMaxWidth)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(hex: "#0B0B0D").ignoresSafeArea())
             .navigationTitle("ScoreBoard Pro")
@@ -41,16 +50,14 @@ struct HomeView: View {
                     }
                 }
             }
-            .sheet(item: $setupPreset) { preset in
+            .sheet(item: $setupPreset, onDismiss: presentMatchIfReady) { preset in
                 MatchSetupView(preset: preset) {
                     setupPreset = nil
-                    showMatch = true
                 }
             }
-            .sheet(isPresented: $showJoin) {
+            .sheet(isPresented: $showJoin, onDismiss: presentMatchIfReady) {
                 JoinSessionView {
                     showJoin = false
-                    showMatch = true
                 }
             }
             .sheet(isPresented: $showStore) {
@@ -62,6 +69,14 @@ struct HomeView: View {
             .fullScreenCover(isPresented: $showMatch) {
                 MatchPlayView()
             }
+        }
+    }
+
+    /// Presenting the cover only after the sheet fully dismisses avoids the
+    /// dropped-presentation race of toggling both in the same transaction.
+    private func presentMatchIfReady() {
+        if session.role != .idle && session.match != nil {
+            showMatch = true
         }
     }
 
@@ -83,7 +98,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Start a Match")
                 .font(.system(.title3, design: .rounded, weight: .bold))
-            LazyVGrid(columns: Self.gridColumns, spacing: 12) {
+            LazyVGrid(columns: gridColumns, spacing: 12) {
                 ForEach(appModel.presets) { preset in
                     sportTile(preset)
                 }
