@@ -1,0 +1,19 @@
+{
+  "id": "table_tennis",
+  "displayName": { "en": "Table Tennis", "ko": "탁구" },
+  "productID": "preset.table_tennis",
+  "defaultSkinID": "classic_dark",
+  "symbolName": "figure.table.tennis",
+  "gameUnitName": { "en": "Game", "ko": "세트" },
+  "scoringSystem": {
+    "type": "pointBased",
+    "rules": {
+      "pointsToWinGame": 11,
+      "mustWinBy": 2,
+      "gamesToWinMatch": 3,
+      "serveRotation": { "type": "everyNPoints", "n": 2 },
+      "switchSidesRule": { "betweenGames": true, "decidingGameAtPoints": 5 },
+      "nextGameServePolicy": "alternate"
+    }
+  }
+}

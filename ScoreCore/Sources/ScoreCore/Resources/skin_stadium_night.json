@@ -1,0 +1,32 @@
+{
+  "id": "stadium_night",
+  "displayName": { "en": "Stadium Night", "ko": "스타디움 나이트" },
+  "productID": "skin.stadium_night",
+  "palette": {
+    "primaryText": "#FFFFFF",
+    "secondaryText": "#9FB4D8",
+    "accentA": "#4CC9F0",
+    "accentB": "#F72585",
+    "serveIndicator": "#B9FF66",
+    "cardStroke": "#2E4A7A"
+  },
+  "background": {
+    "gradientColors": ["#0B1D3A", "#122C54", "#050A14"],
+    "pattern": "grid"
+  },
+  "typography": {
+    "fontDesign": "rounded",
+    "scoreWeight": "black"
+  },
+  "scoreCard": {
+    "cornerRadius": 24,
+    "fillOpacity": 0.5,
+    "strokeWidth": 1.5,
+    "glowRadius": 6
+  },
+  "animation": {
+    "springResponse": 0.4,
+    "springDamping": 0.6,
+    "scoreScalePunch": 1.25
+  }
+}

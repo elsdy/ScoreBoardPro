@@ -1,0 +1,18 @@
+{
+  "id": "squash",
+  "displayName": { "en": "Squash", "ko": "스쿼시" },
+  "productID": "preset.squash",
+  "defaultSkinID": "retro_led",
+  "symbolName": "figure.squash",
+  "gameUnitName": { "en": "Game", "ko": "게임" },
+  "scoringSystem": {
+    "type": "pointBased",
+    "rules": {
+      "pointsToWinGame": 11,
+      "mustWinBy": 2,
+      "gamesToWinMatch": 3,
+      "serveRotation": { "type": "winnerServes" },
+      "nextGameServePolicy": "gameWinner"
+    }
+  }
+}

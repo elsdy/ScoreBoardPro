@@ -1,0 +1,32 @@
+{
+  "id": "classic_dark",
+  "displayName": { "en": "Classic Dark", "ko": "클래식 다크" },
+  "productID": null,
+  "palette": {
+    "primaryText": "#F5F5F7",
+    "secondaryText": "#98989F",
+    "accentA": "#0A84FF",
+    "accentB": "#FF375F",
+    "serveIndicator": "#FFD60A",
+    "cardStroke": "#3A3A3C"
+  },
+  "background": {
+    "gradientColors": ["#1C1C1E", "#000000"],
+    "pattern": "none"
+  },
+  "typography": {
+    "fontDesign": "rounded",
+    "scoreWeight": "heavy"
+  },
+  "scoreCard": {
+    "cornerRadius": 28,
+    "fillOpacity": 0.35,
+    "strokeWidth": 1,
+    "glowRadius": 0
+  },
+  "animation": {
+    "springResponse": 0.35,
+    "springDamping": 0.65,
+    "scoreScalePunch": 1.18
+  }
+}

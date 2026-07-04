@@ -1,0 +1,32 @@
+{
+  "id": "retro_led",
+  "displayName": { "en": "Retro LED", "ko": "레트로 LED" },
+  "productID": "skin.retro_led",
+  "palette": {
+    "primaryText": "#FF3B30",
+    "secondaryText": "#7A1F1B",
+    "accentA": "#FF9F0A",
+    "accentB": "#30D158",
+    "serveIndicator": "#FFD60A",
+    "cardStroke": "#331111"
+  },
+  "background": {
+    "gradientColors": ["#0D0505", "#000000"],
+    "pattern": "scanlines"
+  },
+  "typography": {
+    "fontDesign": "monospaced",
+    "scoreWeight": "bold"
+  },
+  "scoreCard": {
+    "cornerRadius": 12,
+    "fillOpacity": 0.7,
+    "strokeWidth": 2,
+    "glowRadius": 14
+  },
+  "animation": {
+    "springResponse": 0.25,
+    "springDamping": 0.8,
+    "scoreScalePunch": 1.1
+  }
+}

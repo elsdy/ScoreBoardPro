@@ -1,0 +1,18 @@
+{
+  "id": "tennis",
+  "displayName": { "en": "Tennis", "ko": "테니스" },
+  "productID": "preset.tennis",
+  "defaultSkinID": "classic_dark",
+  "symbolName": "figure.tennis",
+  "gameUnitName": { "en": "Set", "ko": "세트" },
+  "scoringSystem": {
+    "type": "tennisStyle",
+    "rules": {
+      "gamesPerSet": 6,
+      "setsToWinMatch": 2,
+      "tiebreakAtGamesAll": 6,
+      "tiebreakPoints": 7,
+      "advantageScoring": true
+    }
+  }
+}

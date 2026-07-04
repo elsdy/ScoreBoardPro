@@ -1,0 +1,20 @@
+{
+  "id": "badminton",
+  "displayName": { "en": "Badminton", "ko": "배드민턴" },
+  "productID": "preset.badminton",
+  "defaultSkinID": "classic_dark",
+  "symbolName": "figure.badminton",
+  "gameUnitName": { "en": "Game", "ko": "세트" },
+  "scoringSystem": {
+    "type": "pointBased",
+    "rules": {
+      "pointsToWinGame": 21,
+      "mustWinBy": 2,
+      "gamesToWinMatch": 2,
+      "maxPointCap": 30,
+      "serveRotation": { "type": "winnerServes" },
+      "switchSidesRule": { "betweenGames": true, "decidingGameAtPoints": 11 },
+      "nextGameServePolicy": "gameWinner"
+    }
+  }
+}

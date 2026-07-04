@@ -1,0 +1,183 @@
+{
+  "identifier" : "5A1E4C1B-9C1E-4E4B-9A2C-3D5F6A7B8C9D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "A1000001",
+      "localizations" : [
+        {
+          "description" : "Unlock the Table Tennis preset (11 points, best of 5).",
+          "displayName" : "Table Tennis",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "탁구 프리셋 잠금 해제 (11점, 5게임 3선승)",
+          "displayName" : "탁구",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.table_tennis",
+      "referenceName" : "Preset – Table Tennis",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "A1000002",
+      "localizations" : [
+        {
+          "description" : "Unlock the Tennis preset (6 games, tiebreaks, best of 3 sets).",
+          "displayName" : "Tennis",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "테니스 프리셋 잠금 해제 (6게임, 타이브레이크, 3세트)",
+          "displayName" : "테니스",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.tennis",
+      "referenceName" : "Preset – Tennis",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "A1000003",
+      "localizations" : [
+        {
+          "description" : "Unlock the Badminton preset (21 points, 30-point cap).",
+          "displayName" : "Badminton",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "배드민턴 프리셋 잠금 해제 (21점, 30점 캡)",
+          "displayName" : "배드민턴",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.badminton",
+      "referenceName" : "Preset – Badminton",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "A1000004",
+      "localizations" : [
+        {
+          "description" : "Unlock the Volleyball preset (25 points, 15-point deciding set).",
+          "displayName" : "Volleyball",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "배구 프리셋 잠금 해제 (25점, 5세트째 15점)",
+          "displayName" : "배구",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.volleyball",
+      "referenceName" : "Preset – Volleyball",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "A1000005",
+      "localizations" : [
+        {
+          "description" : "Unlock the Squash preset (11 points, best of 5).",
+          "displayName" : "Squash",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "스쿼시 프리셋 잠금 해제 (11점, 5게임 3선승)",
+          "displayName" : "스쿼시",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.squash",
+      "referenceName" : "Preset – Squash",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "A1000006",
+      "localizations" : [
+        {
+          "description" : "Unlock every sport preset, present and future.",
+          "displayName" : "All Sports Bundle",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "모든 종목 프리셋 잠금 해제",
+          "displayName" : "전체 종목 번들",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "preset.all",
+      "referenceName" : "Preset – All Sports Bundle",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "A1000007",
+      "localizations" : [
+        {
+          "description" : "A floodlit stadium look with electric accents.",
+          "displayName" : "Stadium Night Skin",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "야간 경기장 스킨",
+          "displayName" : "스타디움 나이트 스킨",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "skin.stadium_night",
+      "referenceName" : "Skin – Stadium Night",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "A1000008",
+      "localizations" : [
+        {
+          "description" : "Glowing LED digits straight from a 1980s gym.",
+          "displayName" : "Retro LED Skin",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "레트로 LED 전광판 스킨",
+          "displayName" : "레트로 LED 스킨",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "skin.retro_led",
+      "referenceName" : "Skin – Retro LED",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

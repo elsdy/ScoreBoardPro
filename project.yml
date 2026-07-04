@@ -1,0 +1,113 @@
+name: ScoreBoardPro
+options:
+  bundleIdPrefix: com.scoreboardpro
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  xcodeVersion: "15.4"
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  ScoreCore:
+    path: ScoreCore
+
+fileGroups:
+  - project.yml
+  - README.md
+
+targets:
+  ScoreBoard:
+    type: application
+    platform: iOS
+    sources:
+      - path: ScoreBoard/Sources
+      - path: ScoreBoard/Resources
+    dependencies:
+      - package: ScoreCore
+      - target: ScoreBoardWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.scoreboardpro.ScoreBoard
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    info:
+      path: ScoreBoard/Info.plist
+      properties:
+        CFBundleDisplayName: ScoreBoard Pro
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # MultipeerConnectivity requirements (iOS 14+ local network privacy).
+        NSLocalNetworkUsageDescription: >-
+          ScoreBoard Pro connects to nearby iPhones over the local network so
+          every player can join the same match session and update scores live.
+        NSBonjourServices:
+          - _scorebrd._tcp
+          - _scorebrd._udp
+        # External display scoreboard requires multiple scene support.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleExternalDisplayNonInteractive:
+              - UISceneConfigurationName: External Scoreboard
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).ExternalDisplaySceneDelegate
+
+  ScoreBoardWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: ScoreBoardWatch/Sources
+    dependencies:
+      - package: ScoreCore
+    settings:
+      base:
+        # Watch app bundle ID must extend the iOS app's with .watchkitapp.
+        PRODUCT_BUNDLE_IDENTIFIER: com.scoreboardpro.ScoreBoard.watchkitapp
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.scoreboardpro.ScoreBoard
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ScoreBoard
+    info:
+      path: ScoreBoardWatch/Info.plist
+      properties:
+        WKApplication: true
+        CFBundleDisplayName: ScoreBoard
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+
+  ScoreCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ScoreCore/Tests/ScoreCoreTests
+    dependencies:
+      - package: ScoreCore
+      - target: ScoreBoard
+
+schemes:
+  ScoreBoard:
+    build:
+      targets:
+        ScoreBoard: all
+    run:
+      config: Debug
+      storeKitConfiguration: ScoreBoard/ScoreBoard.storekit
+    test:
+      config: Debug
+      targets:
+        - ScoreCoreTests
+  ScoreBoardWatch:
+    build:
+      targets:
+        ScoreBoardWatch: all
+    run:
+      config: Debug

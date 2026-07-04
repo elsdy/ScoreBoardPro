@@ -1,0 +1,20 @@
+{
+  "id": "volleyball",
+  "displayName": { "en": "Volleyball", "ko": "배구" },
+  "productID": "preset.volleyball",
+  "defaultSkinID": "stadium_night",
+  "symbolName": "figure.volleyball",
+  "gameUnitName": { "en": "Set", "ko": "세트" },
+  "scoringSystem": {
+    "type": "pointBased",
+    "rules": {
+      "pointsToWinGame": 25,
+      "mustWinBy": 2,
+      "gamesToWinMatch": 3,
+      "decidingGamePointsToWin": 15,
+      "serveRotation": { "type": "winnerServes" },
+      "switchSidesRule": { "betweenGames": true, "decidingGameAtPoints": 8 },
+      "nextGameServePolicy": "alternate"
+    }
+  }
+}
