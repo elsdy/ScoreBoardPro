@@ -15,13 +15,31 @@ and presets/skins are sold via StoreKit 2 in-app purchases.
 ## Getting started
 
 ```bash
+# 1. Clone and move INTO the repository — xcodegen looks for project.yml
+#    in the current directory, so every command below must run from the
+#    repository root.
+git clone https://github.com/elsdy/ScoreBoardPro.git
+cd ScoreBoardPro
+
+# 2. Install XcodeGen (skip if already installed)
 brew install xcodegen
+
+# 3. Generate the Xcode project and open it
 xcodegen generate
 open ScoreBoardPro.xcodeproj
 ```
 
 Run the `ScoreBoard` scheme. The scheme is pre-wired to
 `ScoreBoard/ScoreBoard.storekit`, so purchases work in the simulator.
+
+> **Troubleshooting**: an error like
+> `No project spec found at /Users/<you>/project.yml` means `xcodegen` was
+> run outside the repository. `cd` into the cloned `ScoreBoardPro` folder
+> (the one containing `project.yml`) and run `xcodegen generate` again —
+> or point it at the spec explicitly:
+> `xcodegen generate --spec /path/to/ScoreBoardPro/project.yml`.
+> The `.xcodeproj` is intentionally not committed; it is always generated
+> from `project.yml`.
 
 ## Tests
 
