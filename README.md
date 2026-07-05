@@ -32,6 +32,28 @@ open ScoreBoardPro.xcodeproj
 Run the `ScoreBoard` scheme. The scheme is pre-wired to
 `ScoreBoard/ScoreBoard.storekit`, so purchases work in the simulator.
 
+### How long does a first-time setup take?
+
+Rough first-run timings (network speed and machine dependent):
+
+| Step | First run | Notes |
+| --- | --- | --- |
+| `git clone` | ~5–10 s | The repository is small (< 1 MB). |
+| `brew install xcodegen` | ~30 s – 2 min | Downloads a ~8 MB bottle; most of the time is Homebrew updating its own indexes. Already installed → prints a warning and finishes instantly. |
+| `xcodegen generate` | < 5 s | Pure local file generation, no downloads. |
+| `open` + first Xcode build (⌘R) | ~1–3 min | Resolves the local ScoreCore package (no network) and compiles all three targets. Subsequent builds are incremental and take seconds. |
+| First simulator boot | ~30 s – 1 min | Only the very first launch of a given simulator device. |
+
+One-time prerequisites, if you don't have them yet, dominate everything
+above:
+
+- **Homebrew** not installed → installing it takes ~5–10 min.
+- **Xcode** not installed → the App Store download is ~8 GB
+  (30 min – 1 hr+ depending on connection), and the first launch installs
+  additional components. The iOS and watchOS **simulator runtimes**
+  (~5–8 GB each) also download on first use — Xcode prompts for them
+  when you first build for a simulator or the watch target.
+
 > **Troubleshooting**: an error like
 > `No project spec found at /Users/<you>/project.yml` means `xcodegen` was
 > run outside the repository. `cd` into the cloned `ScoreBoardPro` folder
