@@ -69,6 +69,8 @@ struct GamePips: View {
 }
 
 /// One side's score card: name, big score, serve dot, game pips.
+/// The score digits scale with the space the card actually gets, so the same
+/// card works on an iPhone SE, an iPad Pro, and an external display.
 struct ScoreCardView: View {
     let playerName: String
     let scoreText: String
@@ -79,6 +81,10 @@ struct ScoreCardView: View {
     let skin: Skin
     var isCompact = false
 
+    private static let minScoreFontSize: CGFloat = 44
+    private static let widthFontFactor: CGFloat = 0.42
+    private static let heightFontFactor: CGFloat = 0.8
+
     var body: some View {
         VStack(spacing: isCompact ? 8 : 14) {
             HStack(spacing: 8) {
@@ -88,12 +94,15 @@ struct ScoreCardView: View {
                     .foregroundStyle(skin.primaryText)
                     .lineLimit(1)
             }
-            AnimatedScoreText(
-                text: scoreText,
-                skin: skin,
-                color: accent,
-                fontSize: isCompact ? 64 : 110
-            )
+            GeometryReader { proxy in
+                AnimatedScoreText(
+                    text: scoreText,
+                    skin: skin,
+                    color: accent,
+                    fontSize: Self.scoreFontSize(for: proxy.size)
+                )
+                .frame(width: proxy.size.width, height: proxy.size.height)
+            }
             GamePips(won: gamesWon, needed: gamesNeeded, color: accent, skin: skin)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -106,6 +115,10 @@ struct ScoreCardView: View {
                         .strokeBorder(skin.cardStroke, lineWidth: skin.cardStrokeWidth)
                 )
         )
+    }
+
+    private static func scoreFontSize(for size: CGSize) -> CGFloat {
+        max(minScoreFontSize, min(size.width * widthFontFactor, size.height * heightFontFactor))
     }
 }
 

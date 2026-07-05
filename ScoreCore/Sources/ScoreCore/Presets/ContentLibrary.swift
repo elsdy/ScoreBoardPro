@@ -12,24 +12,27 @@ public enum ContentLibrary {
 
     private static let decoder = JSONDecoder()
 
-    public static func loadPresets(bundle: Bundle = .module) throws -> [SportPreset] {
+    /// `bundle == nil` falls back to the package's resource bundle
+    /// (`Bundle.module` is internal, so it cannot be a public default).
+    public static func loadPresets(bundle: Bundle? = nil) throws -> [SportPreset] {
         try presetIDs.map { try loadPreset(id: $0, bundle: bundle) }
     }
 
-    public static func loadPreset(id: String, bundle: Bundle = .module) throws -> SportPreset {
+    public static func loadPreset(id: String, bundle: Bundle? = nil) throws -> SportPreset {
         try load(name: "preset_\(id)", bundle: bundle)
     }
 
-    public static func loadSkins(bundle: Bundle = .module) throws -> [SkinDefinition] {
+    public static func loadSkins(bundle: Bundle? = nil) throws -> [SkinDefinition] {
         try skinIDs.map { try loadSkin(id: $0, bundle: bundle) }
     }
 
-    public static func loadSkin(id: String, bundle: Bundle = .module) throws -> SkinDefinition {
+    public static func loadSkin(id: String, bundle: Bundle? = nil) throws -> SkinDefinition {
         try load(name: "skin_\(id)", bundle: bundle)
     }
 
-    private static func load<T: Decodable>(name: String, bundle: Bundle) throws -> T {
-        guard let url = bundle.url(forResource: name, withExtension: "json") else {
+    private static func load<T: Decodable>(name: String, bundle: Bundle?) throws -> T {
+        let resourceBundle = bundle ?? Bundle.module
+        guard let url = resourceBundle.url(forResource: name, withExtension: "json") else {
             throw LoadError.resourceMissing(name)
         }
         let data = try Data(contentsOf: url)

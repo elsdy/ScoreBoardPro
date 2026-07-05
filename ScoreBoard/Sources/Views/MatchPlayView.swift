@@ -8,6 +8,7 @@ struct MatchPlayView: View {
     @EnvironmentObject private var appModel: AppModel
     @EnvironmentObject private var session: MatchSessionController
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var showResult = false
     @State private var showEndConfirmation = false
@@ -64,18 +65,20 @@ struct MatchPlayView: View {
     private func content(match: Match, state: MatchState) -> some View {
         let leftSide: TeamSide = state.sidesSwapped ? .b : .a
         let rightSide = leftSide.opponent
+        let spacing = LayoutMetrics.boardSpacing(for: horizontalSizeClass)
 
-        return VStack(spacing: 12) {
+        return VStack(spacing: spacing) {
             topBar(match: match, state: state)
 
-            HStack(spacing: 12) {
+            HStack(spacing: spacing) {
                 tapZone(side: leftSide, match: match, state: state)
                 tapZone(side: rightSide, match: match, state: state)
             }
 
             bottomBar(match: match, state: state)
+                .frame(maxWidth: LayoutMetrics.controlBarMaxWidth)
         }
-        .padding(12)
+        .padding(LayoutMetrics.boardPadding(for: horizontalSizeClass))
         .overlay(alignment: .top) {
             if state.gameJustEnded, let winner = state.lastCompletedGameWinner, !state.phase.isFinished {
                 gameBanner(winnerName: match.config.players[winner].name)
@@ -103,11 +106,15 @@ struct MatchPlayView: View {
                 Text(session.preset?.displayName.resolved() ?? "")
                     .font(.system(.caption, design: skin.fontDesign, weight: .bold))
                     .foregroundStyle(skin.secondaryText)
-                CompletedGamesStrip(
-                    games: state.completedGames,
-                    skin: skin,
-                    leftSide: state.sidesSwapped ? .b : .a
-                )
+                // Long matches (volleyball 5 sets) must not push the status
+                // pills off a narrow screen.
+                ScrollView(.horizontal, showsIndicators: false) {
+                    CompletedGamesStrip(
+                        games: state.completedGames,
+                        skin: skin,
+                        leftSide: state.sidesSwapped ? .b : .a
+                    )
+                }
             }
 
             Spacer()

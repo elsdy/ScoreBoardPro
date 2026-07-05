@@ -37,6 +37,7 @@ struct OnboardingView: View {
                     }
                 }
                 .padding(.horizontal)
+                .frame(maxWidth: LayoutMetrics.readableMaxWidth)
 
                 Spacer()
 
@@ -54,6 +55,7 @@ struct OnboardingView: View {
                 .disabled(selectedPresetID == nil)
                 .padding(.horizontal)
                 .padding(.bottom, 24)
+                .frame(maxWidth: LayoutMetrics.readableMaxWidth)
             }
         }
     }
